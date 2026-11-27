@@ -54,8 +54,8 @@ public class SwerveDriveTeleop extends Command {
 
     @Override
     public void execute() {
-        xSpeed = -y.get(); //Forward
-        ySpeed = -x.get(); //Strafe
+        xSpeed = y.get(); //Forward
+        ySpeed = x.get(); //Strafe
         turnSpeed = -turn.get(); //Turn
 
         // Square inputs
