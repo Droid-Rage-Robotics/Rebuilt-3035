@@ -9,9 +9,9 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
-import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.RobotController;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.utility.UniversalController.ControllerType;
 
 public final class DroidRageConstants {
 
@@ -25,6 +25,8 @@ public final class DroidRageConstants {
         public static final int OPERATOR_CONTROLLER_PORT = 1;
         public static final double DRIVER_STICK_DEADZONE = 0.025;
         public static final double OPERATOR_STICK_DEADZONE = 0.2;
+        public static final ControllerType DRIVER_CONTROLLER_TYPE = ControllerType.PS5;
+        public static final ControllerType OPERATOR_CONTROLLER_TYPE = ControllerType.XBOX;
     }
 
     public static double LOOP_TYPE_SECONDS = 0.02;

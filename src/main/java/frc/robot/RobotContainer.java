@@ -4,7 +4,6 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.livewindow.LiveWindow;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.TeleopCommands;
 import frc.robot.commands.autos.AutoChooser;
 import frc.robot.commands.manual.SwerveDriveTeleop;
@@ -29,17 +28,18 @@ import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.shooter.ShooterWheel;
 import frc.robot.subsystems.shooter.Turret;
 import frc.utility.DRAreaManager;
+import frc.utility.UniversalController;
 import frc.utility.io.devices.GyroIOPigeon2;
 import frc.utility.io.devices.VisionIOLimelight;
 import frc.utility.io.swerve.ModuleIOTalonFXReal;
 import lombok.Getter;
 
 public class RobotContainer {
-	private final CommandXboxController driver =
-		new CommandXboxController(DroidRageConstants.Gamepad.DRIVER_CONTROLLER_PORT);
+	private final UniversalController driver =
+		new UniversalController(DroidRageConstants.Gamepad.DRIVER_CONTROLLER_PORT, DroidRageConstants.Gamepad.DRIVER_CONTROLLER_TYPE);
 	
-	private final CommandXboxController operator =		
-        new CommandXboxController(DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_PORT);
+	private final UniversalController operator =		
+        new UniversalController(DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_PORT, DroidRageConstants.Gamepad.OPERATOR_CONTROLLER_TYPE);
 	
 	@Getter private static final SwerveConfig swerveConfig = new SwerveConfig();
 	// public final SwerveDrive drive = new SwerveDrive(true, swerveConfig);
@@ -68,7 +68,7 @@ public class RobotContainer {
 
 	public RobotContainer() {
 		// Real robot, instantiate hardware IO implementations
-                drive = new Drive(false,
+                drive = new Drive(true,
 					new GyroIOPigeon2(),
 					new ModuleIOTalonFXReal(swerveConfig.getFrontLeft()),
 					new ModuleIOTalonFXReal(swerveConfig.getFrontRight()),
@@ -146,7 +146,9 @@ public class RobotContainer {
 			.onTrue(new InstantCommand(()->DroidRageConstants.isShooterManual = false));
 
 		operator.povLeft().and(()->shooter.isShooterReady())
-			.whileTrue(TeleopCommands.operatorPovLeftWhileTrue(indexer, kicker,intake,shooter))
+		// operator.povLeft()
+			.whileTrue(TeleopCommands.operatorPovLeftWhileTrue(indexer, kicker, intake, shooter))
+			// .whileTrue(TeleopCommands.operatorPovLeftWhileTrueIgnoreTurret(indexer, kicker,intake,shooter))
 			// .onTrue(drive.scaleStator(0.3))
 			// .onFalse(drive.disableTurboTorque())
 			// .onTrue(drive.setSpeed(Speed.SLOW))

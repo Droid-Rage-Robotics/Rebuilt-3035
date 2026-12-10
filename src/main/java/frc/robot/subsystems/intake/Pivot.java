@@ -9,11 +9,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.WaitCommand;
-import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.DroidRageConstants;
 import frc.robot.subsystems.intake.Intake.IntakeValue;
 import frc.robot.subsystems.intake.Intake.IntakeValue.PivotAngle;
+import frc.utility.UniversalController;
 import frc.utility.devices.motor.MotorConstants;
 import frc.utility.io.ArmIOTalonFX;
 import frc.utility.template.ArmTemplate;
@@ -44,7 +44,7 @@ public class Pivot extends ArmTemplate {
 
     public final Trigger highCurrent = new Trigger(() -> (getInputs().statorCurrentAmps > 15));
 
-    public Pivot(boolean isEnabled, CommandXboxController driver) {
+    public Pivot(boolean isEnabled, UniversalController driver) {
         super(isEnabled, constants, new ArmIOTalonFX(isEnabled, constants, null, motorConstants));
 
         setGoalAngle(startingPos);
